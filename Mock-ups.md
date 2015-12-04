@@ -11,3 +11,6 @@ The second image displays the search methods offered by our application. If he w
 ## Search result
 The search results are displayed on a map. Then, he can select a location and the information about that location will be displayed in the left-side menu.
 ![](https://github.com/backpackerrecommender/bapr/blob/master/mock-ups/3.restaurant-toscana.jpg)
+
+## Favourites
+![](https://github.com/backpackerrecommender/bapr/blob/master/mock-ups/4.favourites.JPG)
