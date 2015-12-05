@@ -25,6 +25,20 @@ In order to create the specification of the API we used RAML[3] because it offer
 BrightstarDB is a native .NET NoSQL semantic web database. It can be used as an embedded database or run as a service.
 BrightstarDB supports the W3C RDF and SPARQL 1.1 Query and Update. standards, the data model stored is triples with a graph context (often this is called a quad store).[4]
 The RDF Client API provides a simple set of methods for creating and deleting stores, executing transactions and running queries. It should be used when the application needs to deal directly with RDF data. An RDF Client can connect to an embedded store or remotely to a running BrightstarDB instance.[5]
+A simple query on the N-Triples that returns all categories that the subject called “Brightstar DB” is connected to would look like this6:
+
+    
+    var query = "SELECT ?category WHERE { " +
+        "<http://www.brightstardb.com/products/brightstar> <http://www.brightstardb.com/schemas/product/category> ?category " +
+        "}";
+
+
+BrightstarDB also supports several different formats for SPARQL results. The default format is XML, but you can also add a BrightstarDB.SparqlResultsFormat parameter to the ExecuteQuery method to control the format and encoding of the results set. For example[6]:
+
+
+    var jsonResult = client.ExecuteQuery(storeName, query, SparqlResultsFormat.Json);
+
+
 BrightstarDB is used to keep users preferences and the travel progress. When a recommendation is desired, BrightstarDB will be interogated via the Sparql endpoint in order to extract the current user’s preferences. Visited places with low rates  will be excluded from the list of recommended places.
 
 #### 2.3  Google Maps API
@@ -36,7 +50,7 @@ The data sources that we will use are listed below. They can provide information
 *	TourPedia
 *	LinkedGeoData	
 
-Query examples using dbpedia enpoint for retrieving different points of interest[6,7,8]:
+Query examples using dbpedia enpoint for retrieving different points of interest[7, 8, 9]:
 
 _Restaurants with Seafood cuisine_
     
@@ -101,6 +115,7 @@ _Get hotels from linkedgeodata_
 3.	https://www.mulesoft.com/platform/api/api-designer
 4.	https://brightstardb.readthedocs.org/en/latest/Concepts/
 5.	https://brightstardb.readthedocs.org/en/latest/RDF_Client_API/#rdf-client-api
-6.	http://www.w3.org/2009/Talks/0615-qbe/
-7.	http://notes.3kbo.com/sparql-geolocation
-8.	http://forge.taotesting.com/attachments/download/563/dbpedia-sparql-examples.pdf
+6.      https://brightstardb.readthedocs.org/en/1.4/RDF_Client_API/
+7.	http://www.w3.org/2009/Talks/0615-qbe/
+8.	http://notes.3kbo.com/sparql-geolocation
+9.	http://forge.taotesting.com/attachments/download/563/dbpedia-sparql-examples.pdf
