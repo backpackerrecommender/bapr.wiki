@@ -1,0 +1,2 @@
+# About
+### Backpacker Recommender provides support for actions like finding hospitals, shops, restaurant, hotels and museums from a city chosen by the user or around the current location of the user. The application also keeps track of the user's visited places (marked as "Visiten") and the user's favorite locations (marked as "Favourites").
