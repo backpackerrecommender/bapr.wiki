@@ -1,14 +1,14 @@
 # About
-_Backpacker Recommender_ provides support for actions like finding shops, restaurants, hotels, museums and hospitals from a city chosen by the user or around the current location of the user. The application also keeps track of the user's visited places (marked as "Visited") and the user's favorite locations (marked as "Favorites"). 
+_Backpacker Recommender_ provides support for actions like finding shops, restaurants, hotels, museums and hospitals from a city chosen by the user or around the current location of the user. The application also keeps track of the user's visited places (marked as "Visited") and the user's favourite locations (marked as "Favourites"). 
 
-The application offers the possibily of searching for places without creating an account. If the user creates an account, he/she can choose from a list of options regarding special needs (like the need of wheel chair), interests and cuisine types. These options will customize future searches by filtering the results and providing only those respecting user's particularities. 
+The application offers the possibily of searching for places without creating an account. If the user creates an account, he/she can choose from a list of options regarding special needs (like the need of wheelchair), interests and cuisine types. These options will customize further searches by filtering the results and providing only those respecting user's particularities. 
 
 # How to use _Backpacker Recommender_ without creating an account 
-The application offers the possibility of choosing a desired city around the world or using the user's current location when retrieving desired places. If the user is interested in searching places in a certain city, all it has to do is type the city name in the main page. The autocomplete feature will quicken the tiping of the desired city.
+The application offers the possibility of choosing a desired city around the world or using the user's current location when retrieving desired places. If the user is interested in searching places in a certain city, all it has to do is type the city name in the main page. The autocomplete feature will quicken the typing of the desired city.
 
 ![](https://github.com/backpackerrecommender/bapr/blob/master/mock-ups/5.%20main%20page.jpg)
 
-Once reached the main page, the user has the opportunity to search for different categories of places:
+Once reached the home page, the user has the opportunity to search for different categories of places:
 *      Restaurant
 *      Museums
 *      Hotels
@@ -32,15 +32,15 @@ In order to customize the searches and keeping track of visited and favourite pl
 
 ![](https://github.com/backpackerrecommender/bapr/blob/master/mock-ups/9.register.JPG)
 
-After creating the account the user will be redirected to the Log In page in order to check the created account.
+After creating the account, the user will be redirected to the Log In page in order to check the created account.
 
 ![](https://github.com/backpackerrecommender/bapr/blob/master/mock-ups/10.login.JPG)
 
-Once the account created and verified, the user can fill in the prefences by accessing the 'User Preference' tab. These can be specified by simply checking some options about his/her interests, food tastes or special needs, like the need of wheeling chair. All these particularities of the user will customize future searches so the user will be provided only with results that statisfy these features.
+Once the account created and verified, the user can fill in the prefences by accessing the 'User Preference' tab. These can be specified by simply checking some options about his/her interests, food tastes or special needs, like the need of wheeling chair. All these particularities of the user will customize further searches so the user will be provided only with results that statisfy these features.
 
 ![](https://github.com/backpackerrecommender/bapr/blob/master/mock-ups/11.userPreferences.JPG)
 
-The search of places by categories is still present but the results will be filtered. Supposing the user needs a wheelchair and he/she marked this need in 'User Prefences' tab, the hotels provided will be in a small number as there are few hotels that are wheelchair accessible.
+The search of places by categories is available present but the results will be filtered. Supposing the user needs a wheelchair and he/she marked this need in 'User Prefences' tab, the hotels provided will be in a small number as there are few hotels that are wheelchair accessible.
 
 ![](https://github.com/backpackerrecommender/bapr/blob/master/mock-ups/12.hotels_login.jpg)
 
