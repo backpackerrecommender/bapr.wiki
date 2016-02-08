@@ -16,3 +16,11 @@ Once reached the main page, the user has the opportunity to search for different
 *      Shops
 
 ![](https://github.com/backpackerrecommender/bapr/blob/master/mock-ups/6.categories%20search.jpg)
+
+After picking up one of these categories, the user will be provided with a number of results. Each of them will be marked on the map with a red marker, while the green marker will indicate the current location of the user. If clicking on a marker, details about the chosen place will be shown in the left part of the map.
+
+![](https://github.com/backpackerrecommender/bapr/blob/master/mock-ups/7.hotels.JPG)
+
+Another feature of the application is searching by text. The user can type a partial name of the desired location and the application will provide all the places whose names contains the provided stub. For example, if the user types 'bar' in the search field, the results could be of different types.
+
+![](https://github.com/backpackerrecommender/bapr/blob/master/mock-ups/8.search_text.JPG)
