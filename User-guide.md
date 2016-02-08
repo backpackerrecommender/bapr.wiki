@@ -4,4 +4,15 @@ _Backpacker Recommender_ provides support for actions like finding shops, restau
 The application offers the possibily of searching for places without creating an account. If the user creates an account, he/she can choose from a list of options regarding special needs (like the need of wheel chair), interests and cuisine types. These options will customize future searches by filtering the results and providing only those respecting user's particularities. 
 
 # How to use _Backpacker Recommender_ without creating an account 
-The application offers the possibility of choosing a desired city around the world or using the user's current location when retrieving desired places. If the user is interested in searching places in a certain city, all it has to do is type the city name in the main page.
+The application offers the possibility of choosing a desired city around the world or using the user's current location when retrieving desired places. If the user is interested in searching places in a certain city, all it has to do is type the city name in the main page. The autocomplete feature will quicken the tiping of the desired city.
+
+![](https://github.com/backpackerrecommender/bapr/blob/master/mock-ups/5.%20main%20page.jpg)
+
+Once reached the main page, the user has the opportunity to search for different categories of places:
+*      Restaurant
+*      Museums
+*      Hotels
+*      Hospitals
+*      Shops
+
+![](https://github.com/backpackerrecommender/bapr/blob/master/mock-ups/6.categories%20search.jpg)
