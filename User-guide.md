@@ -24,3 +24,18 @@ After picking up one of these categories, the user will be provided with a numbe
 Another feature of the application is searching by text. The user can type a partial name of the desired location and the application will provide all the places whose names contains the provided stub. For example, if the user types 'bar' in the search field, the results could be of different types.
 
 ![](https://github.com/backpackerrecommender/bapr/blob/master/mock-ups/8.search_text.JPG)
+
+
+# How to use Backpacker Recommender after creating an account
+
+In order to customize the searches and keeping track of visited and favourite places, the user can create an account within the application. The only needed details are the email address and a password.
+
+![](https://github.com/backpackerrecommender/bapr/blob/master/mock-ups/9.register.JPG)
+
+After creating the account the user will be redirected to the Log In page in order to check the created account.
+
+![](https://github.com/backpackerrecommender/bapr/blob/master/mock-ups/10.login.JPG)
+
+Once the account created and verified, the user can fill in the prefences by accessing the 'User Preference' tab. These can be specified by simply checking some options about his/her interests, food tastes or special needs, like the need of wheeling chair. All these particularities of the user will customize future searches so the user will be provided only with results that statisfy these features.
+
+![](https://github.com/backpackerrecommender/bapr/blob/master/mock-ups/11.userPreferences.JPG)
