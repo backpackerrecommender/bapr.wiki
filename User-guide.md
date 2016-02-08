@@ -1,3 +1,7 @@
 # About
-### Backpacker Recommender provides support for actions like finding shops, restaurants, hotels, museums and hospitals from a city chosen by the user or around the current location of the user. The application also keeps track of the user's visited places (marked as "Visited") and the user's favorite locations (marked as "Favorites"). 
-### The application offers the possibily of searching for places without creating an account. If the user creates an account, he/she can choose from a list of options regarding special needs (like the need of wheel chair), interests and cuisine types. These options will customize future searches by filtering the results and providing only those respecting user's particularities. 
+_Backpacker Recommender_ provides support for actions like finding shops, restaurants, hotels, museums and hospitals from a city chosen by the user or around the current location of the user. The application also keeps track of the user's visited places (marked as "Visited") and the user's favorite locations (marked as "Favorites"). 
+
+The application offers the possibily of searching for places without creating an account. If the user creates an account, he/she can choose from a list of options regarding special needs (like the need of wheel chair), interests and cuisine types. These options will customize future searches by filtering the results and providing only those respecting user's particularities. 
+
+# How to use _Backpacker Recommender_ without creating an account 
+The application offers the possibility of choosing a desired city around the world or using the user's current location when retrieving desired places. If the user is interested in searching places in a certain city, all it has to do is type the city name in the main page.
