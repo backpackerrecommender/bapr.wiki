@@ -39,3 +39,20 @@ After creating the account the user will be redirected to the Log In page in ord
 Once the account created and verified, the user can fill in the prefences by accessing the 'User Preference' tab. These can be specified by simply checking some options about his/her interests, food tastes or special needs, like the need of wheeling chair. All these particularities of the user will customize future searches so the user will be provided only with results that statisfy these features.
 
 ![](https://github.com/backpackerrecommender/bapr/blob/master/mock-ups/11.userPreferences.JPG)
+
+The search of places by categories is still present but the results will be filtered. Supposing the user needs a wheelchair and he/she marked this need in 'User Prefences' tab, the hotels provided will be in a small number as there are few hotels that are wheelchair accessible.
+
+![](https://github.com/backpackerrecommender/bapr/blob/master/mock-ups/12.hotels_login.jpg)
+
+Supposing the user likes italian food and filled in this option in the 'User Preference' tab, all the restaurants provided by the application will fit this type of cuisine.
+
+![](https://github.com/backpackerrecommender/bapr/blob/master/mock-ups/13.restaurants_login.jpg)
+
+An additional feature for the logged in users is the marking of visited or favorite places. For a further view of the visited or favourite places, the user has to mark them as visited/favourite by checking the corresponding box.
+The possibility of searching by text is still available for the logged in users but the results will be customized also.
+
+![](https://github.com/backpackerrecommender/bapr/blob/master/mock-ups/14.search_text_login.jpg)
+
+Another feature of _Backpacker Recommender_ is providing the current location of the user. If the user clicks on the button  _Use current location_ in the main page, the green marker placed on the map will indicate the user's current location. This feature proves to be usefull in case the user gets lost. After finding out its location, the user can start searching for different categories of places.
+
+![](https://github.com/backpackerrecommender/bapr/blob/master/mock-ups/15.current%20location.jpg)
