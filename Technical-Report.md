@@ -1,121 +1,106 @@
 ## Technical Report
 
 ###  1.  	Introduction
-The purpose of ”Backpacker Recommender” is to help the backpackers who travel a lot through foreign countries, often get lost or don't know how to get around in an unfamiliar place.[1]
-The application offers the user the possibility to choose if he/she wants to search restaurant/hospitals/hotels nearby its current location or another selected city.
-The application offers the possibility to monitor the travel progress. This includes the places visited by the user and the date when the user visited it.
-The user can evaluate a visited place by rating it through the application. The rating will be taken into consideration when offering recommendation for a specific type of locations.
+The purpose of ”Backpacker Recommender” application is to help the backpackers who travel a lot through foreign countries, often get lost or don't know how to get around in an unfamiliar place. [1]
+The user has the posibility to create an account. He/she can specify his/her interests, preferred cuisines and if needs a wheelchair. All this information will be used when we are searching for places.
+
+![](https://github.com/backpackerrecommender/bapr/blob/master/mock-ups/tehnical_report_images/userPreference.jpg)
+
+The application offers the user possibility to choose if he/she wants to search restaurant/hospitals/hotels/shops/museums nearby its current location or another selected city.
+The application offers the posibility to monitor the travel progress. This includes the places visited by the user. User can also mark a location as favourite.
+
+![](https://github.com/backpackerrecommender/bapr/blob/master/mock-ups/tehnical_report_images/searchPage.jpg)
 
 ### 2. Used technologies
 #### 2.1  Web API
 Asp.Net Web API is a framework for building HTTP services that can be consumed by a broad range of clients including browsers, mobiles, iphone and tablets. It is very similar to ASP.NET MVC since it contains the MVC features such as routing, controllers, action results, filter, model binders, IOC container or dependency injection. But it is not a part of the MVC Framework. It is a part of the core ASP.NET platform and can be used with MVC and other types of Web applications like Asp.Net WebForms. It can also be used as an stand-alone Web services application.[2]
 In order to create the specification of the API we used RAML[3] because it offers a simple and intuitive way to describe the resources, methods, parameters and responses. The API will be accessed using the following methods:
 
-*	/location
-*	/locations
-*	/locations/{id}
-*	/locations/restaurants(?searchtext=”italian”)
-*	/locations/hotels(?searchtext=”delux”)
-*	/locations/museums(?searchtext=”Picasso”)
-*	/locations/hospitals(?searchtext=”emergency”)
-*	/locations/shops(?searchtext=”antique”)
-*	/locations/(restaurants/hotels/museums/hospitals)/{id}
+*	/Locations/Get?text=”park”&&latitude=42.6574&&longitude=23.5643&&userEmail=””
+*	/Hospitals/GetAllHospitalsNearby?latitude=42.6574&&longitude=23.5643&&userEmail=””
+*	/Hotels/GetByCoordinates?latitude=42.6574&&longitude=23.5643&&userEmail=””
+*	/Museums/GetMuseumsNearby?lat=42.6574&&lng=23.5643&&userEmail=””
+*	/Restaurants/GetRestaurantsNearby?lat=42.6574&&lng=23.5643&&userEmail=””
+*	/Shops/GetShopsNearby?lat=42.6574&&lng=23.5643&&userEmail=””
+*	/UserPreference/GetUserPreference?user=”email1@gmail.com”
+*	/UserPreference/SaveUserPreference?user=”email1@gmail.com”&&userPreference=”{’needWheelchair’ : ’true’}”
 
-#### 2.2  BrightstarDB
-BrightstarDB is a native .NET NoSQL semantic web database. It can be used as an embedded database or run as a service.
-BrightstarDB supports the W3C RDF and SPARQL 1.1 Query and Update. standards, the data model stored is triples with a graph context (often this is called a quad store).[4]
-The RDF Client API provides a simple set of methods for creating and deleting stores, executing transactions and running queries. It should be used when the application needs to deal directly with RDF data. An RDF Client can connect to an embedded store or remotely to a running BrightstarDB instance.[5]
-A simple query on the N-Triples that returns all categories that the subject called “Brightstar DB” is connected to would look like this6:
-
-    
-    var query = "SELECT ?category WHERE { " +
-        "<http://www.brightstardb.com/products/brightstar> <http://www.brightstardb.com/schemas/product/category> ?category " +
-        "}";
-
-
-BrightstarDB also supports several different formats for SPARQL results. The default format is XML, but you can also add a BrightstarDB.SparqlResultsFormat parameter to the ExecuteQuery method to control the format and encoding of the results set. For example[6]:
-
-
-    var jsonResult = client.ExecuteQuery(storeName, query, SparqlResultsFormat.Json);
-
-
-BrightstarDB is used to keep users preferences and the travel progress. When a recommendation is desired, BrightstarDB will be interogated via the Sparql endpoint in order to extract the current user’s preferences. Visited places with low rates  will be excluded from the list of recommended places.
-
-#### 2.3  Google Maps API
-Google Maps API is used to geographically represent the places searched by the user and also to extract his current position.
-
-#### 2.4  Data sources
-The data sources that we will use are listed below. They can provide information about major points of interest for the user by their SPARQL endpoints. The namaspace “geo” enables us to search by location latitude and longitude. This fulfills a major need of the application, since all the searches are based on geographical coordinates or based on the id of a resource.
+#### 2.2  Data sources
+The data sources that we will use are listed below. They can provide information about major points of interest for the user by their SPARQL endpoints. The namespace “geo” enables us to search by location latitude and longitude. This fulfills a major need of the application, since all the searches are based on geographical coordinates or based on the id of a resource.
 *	DBPedia
-*	TourPedia
-*	LinkedGeoData	
+*	LinkedGeoData
 
-Query examples using dbpedia enpoint for retrieving different points of interest[7, 8, 9]:
+#### 2.3  BrightstarDB
+BrightstarDB is a native .NET NoSQL semantic web database. It can be used as an embedded database or run as a service.
+BrightstarDB supports the W3C RDF and SPARQL 1.1 Query and Update. standards, the data model stored is triples with a graph context (often this is called a quad store). [4]
+The RDF Client API provides a simple set of methods for creating and deleting stores, executing transactions and running queries. It should be used when the application needs to deal directly with RDF data. An RDF Client can connect to an embedded store or remotely to a running BrightstarDB instance. [5]
 
-_Restaurants with Seafood cuisine_
-    
+The BrightstarDB Entity Framework is a powerful and simple to use technology to quickly build a typed .NET domain model that can persist object state into a BrightstarDB instance.To use this you create a set of .NET interfaces that define the data model. The BrightstarDB tooling takes these definitions and creates concrete implementing classes. These classes can then be used in an application. The flexibility of the underlying storage makes evolving the model very easy and straight forward. BrightstarDB is optimized for associative data which provides a high performance when working with objects. As this is a fully typed domain model it also provides LINQ and OData support. [6]
 
-    PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-    PREFIX foaf: <http://xmlns.com/foaf/0.1/>
-    PREFIX dbo: <http://dbpedia.org/ontology/>
+BrightstarDB is used to keep users preferences and the travel progress. See below a sample from the application that shows how the preferred/visited location is saved :
 
-    SELECT ?name (STR(?cuisine) AS ?cuisine) ?address ?website
-    WHERE {
-    ?f rdf:type dbo:Restaurant . 
-    ?f dbo:cuisine ?cuisine .
-    ?f foaf:homepage ?website .
-    ?f rdfs:label ?name .
-    ?f dbo:address ?address
-    FILTER (langMatches(lang(?name), "EN") && (STR(?cuisine) AS ?cuisine)="Seafood") . 
-    }
-    LIMIT 10
-    
- 
-
-_Museums filtered by latitude and longitude_
-
-    PREFIX geo: <http://www.w3.org/2003/01/geo/wgs84_pos#> 
-    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-    PREFIX dbo: <http://dbpedia.org/ontology/> 
-
-    SELECT ?museum_name ?lat ?long  WHERE {
-    ?s a dbo:Place .
-    ?s geo:lat ?lat .
-    ?s geo:long ?long .
-    ?s rdfs:label ?museum_name .
-    ?s dbp:museum ?museum . 
-    FILTER ( ?long > 2.3508 - 100 && ?long < 2.3508 + 100 && ?lat > 48.8567 - 100 && ?lat < 48.8567 + 100 &&              langMatches(lang(?museum_name ), "en")) 
-    }
-    LIMIT 10
- 
+                var marker = ctx.Locations.Create();
+                marker.name = markedLocation.name;
+                marker.latitude = markedLocation.latitude;
+                marker.longitude = markedLocation.longitude;
+                marker.attributes = markedLocation.attributes;
+                if(type == "fav")
+                   marker.IsFavorite = markedLocation.IsFavorite;
+                else
+                   marker.IsVisited = markedLocation.IsVisited;
+                usr.MarkedLocations.Add(marker);
 
 
-_Get hotels from linkedgeodata_
+#### 2.4  dotNetRdf
 
+SPARQL is the standard query language for the Semantic Web and can be used to query over large volumes of RDF data. dotNetRDF provides support for querying both over local in-memory data using it's own SPARQL implementation and for querying remote data using SPARQL endpoints or through other stores SPARQL implementations. [7]
+In our application we use dotNetRdf for doing sparql queries to http://dbpedia.org/sparql and http://linkedgeodata.org/sparql.
 
-    PREFIX lgdo:<http://linkedgeodata.org/ontology/> 
-    PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-    PREFIX geo: <http://www.w3.org/2003/01/geo/wgs84_pos#>
- 
-    Select ?name, ?lat, ?long  where {
-    ?f rdfs:label ?name .
-    ?f rdf:type lgdo:Hotel .
-    ?f geo:lat ?lat .
-    ?f geo:long ?long .
-    FILTER (langMatches(lang(?name), "EN"))
-    } Limit 20
- 
+The query from Fig 3 will retrieve restaurants from DBpedia, which have the cuisine  selected by the user. The search returns places existing in an area of 55 kilometers around.
 
+![](https://github.com/backpackerrecommender/bapr/blob/master/mock-ups/tehnical_report_images/dbpediaQuery.jpg)
 
-### 3.      Bibliography
+The query from Fig 4 will retrieve hotels from LinkedGeoData. If the user specified that he needs wheelchair, then the query will return only the hotels that are  wheelchair accessible. The search returns places existing in an area of 55 kilometers around.
+
+![](https://github.com/backpackerrecommender/bapr/blob/master/mock-ups/tehnical_report_images/linkedgeodataQuery.jpg)
+
+#### RDFS Reasoner
+RDFS is an RDF vocabulary for expressing schemas for RDF data specified by the W3C. It allows for the definition of class and property hierarchies and specifying things like the domains and ranges of properties. We provide both a StaticRdfsReasoner which has to be initialised with one/more schemas and uses only those to make inferences and a RdfsReasoner which is dynamic in that every Graph you apply reasoning to can extend the set of rules that the reasoner uses. [8]
+The RDFS reasoner does not apply the full range of possible RDFS based inferencing but does do the following:
+*	Asserts additional type triples for anything which has a type which is a sub-class of another type
+*	Asserts additional triples where the property (predicate) is a sub-property of another property
+*	Asserts additional type triples based on the domain and range of properties. [8]
+
+#### 2.5  Schema.org and RDFa
+
+Schema.org vocabulary can be used with many different encodings, including RDFa, Microdata and JSON-LD. These vocabularies cover entities, relationships between entities and actions, and can easily be extended through a well-documented extension model. [9]
+We use schema.org construct when we display options for searching. A sample from the application can be seen below:
+
+![](https://github.com/backpackerrecommender/bapr/blob/master/mock-ups/tehnical_report_images/categoryOptions.jpg)
+
+We use geo microformat for keeping user coordinates as it is shown below:
+
+![](https://github.com/backpackerrecommender/bapr/blob/master/mock-ups/tehnical_report_images/geodata.jpg)
+
+In  Contact page  we use vCard for describing the contact details about application developers. An sample can be observed in the image below:
+
+![](https://github.com/backpackerrecommender/bapr/blob/master/mock-ups/tehnical_report_images/vCard.jpg)
+
+#### 2.6  Google Maps API
+Google Maps API is used to geographically represent the places searched by the user and also to extract his current position.
+We also used „Place Autocomplete” [10] service providing autocomplete functionality for text-based geographic searches.
+ 
+
+### 3. Bibliography
 
 1.	http://profs.info.uaic.ro/~busaco/teach/courses/wade/projects/
 2.	http://www.dotnet-tricks.com/Tutorial/webapi/VG9K040413-What-is-Web-API-and-why-to-use-it-?.html
 3.	https://www.mulesoft.com/platform/api/api-designer
 4.	https://brightstardb.readthedocs.org/en/latest/Concepts/
 5.	https://brightstardb.readthedocs.org/en/latest/RDF_Client_API/#rdf-client-api
-6.      https://brightstardb.readthedocs.org/en/1.4/RDF_Client_API/
-7.	http://www.w3.org/2009/Talks/0615-qbe/
-8.	http://notes.3kbo.com/sparql-geolocation
-9.	http://forge.taotesting.com/attachments/download/563/dbpedia-sparql-examples.pdf
+6.	http://brightstardb.readthedocs.org/en/latest/Getting_Started/
+7.	https://bitbucket.org/dotnetrdf/dotnetrdf/wiki/UserGuide/Querying%20with%20SPARQL
+8.	https://bitbucket.org/dotnetrdf/dotnetrdf/wiki/UserGuide/Inference%20and%20Reasoning
+9.	https://schema.org
+10.	https://developers.google.com/places/web-service/autocomplete
+11.	http://profs.info.uaic.ro/~busaco/teach/courses/wade/web-film.html
