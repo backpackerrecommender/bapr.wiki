@@ -6,6 +6,9 @@ The user has the posibility to create an account. He/she can specify his/her int
 
 ![](https://github.com/backpackerrecommender/bapr/blob/master/mock-ups/tehnical_report_images/userPreference.jpg)
 
+user: test@test.ro
+password: qwertyu
+
 The application offers the user possibility to choose if he/she wants to search restaurant/hospitals/hotels/shops/museums nearby its current location or another selected city.
 The application offers the posibility to monitor the travel progress. This includes the places visited by the user. User can also mark a location as favourite.
 
