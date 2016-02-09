@@ -4,10 +4,10 @@
 The purpose of ”Backpacker Recommender” application is to help the backpackers who travel a lot through foreign countries, often get lost or don't know how to get around in an unfamiliar place. [1]
 The user has the posibility to create an account. He/she can specify his/her interests, preferred cuisines and if needs a wheelchair. All this information will be used when we are searching for places. The application can be accessed from the following address:  http://54.201.108.24:81/Bapr
 
-![](https://github.com/backpackerrecommender/bapr/blob/master/mock-ups/tehnical_report_images/userPreference.jpg)
-
 user: test@test.ro
 password: qwertyu
+
+![](https://github.com/backpackerrecommender/bapr/blob/master/mock-ups/tehnical_report_images/userPreference.jpg)
 
 The application offers the user possibility to choose if he/she wants to search restaurant/hospitals/hotels/shops/museums nearby its current location or another selected city.
 The application offers the posibility to monitor the travel progress. This includes the places visited by the user. User can also mark a location as favourite.
